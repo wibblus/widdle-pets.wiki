@@ -2,3 +2,6 @@
 
 ***
 ## The WPet Template
+
+
+This template contains
