@@ -87,3 +87,8 @@ hook_event(HOOK_UPDATE, function ()
 end)
 ```
 This section is required ONLY IF you used any samples (audio files) in the previous section. If so, any pets that use audio samples will need to have this function called using their ID.
+
+
+***
+
+Several other features are available for mods using the WiddlePets API; full info on everything available can be found in the [Full API Docs](https://github.com/wibblus/widdle-pets/wiki/Full-API-Docs) page.
