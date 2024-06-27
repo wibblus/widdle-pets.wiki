@@ -204,9 +204,9 @@ _G.wpets.hook_allow_menu(on_wpets_menu_open)
 
 # WPet Behavior
 
-## `id_bhvWPet`
+## `bhvWPet`
 
-WiddlePets uses a custom behavior for all pet objects. The WPet behavior ID can be accessed through `_G.wpets.id_bhvWPet`, or by using `get_id_from_behavior_name('bhvWPet')`.
+WiddlePets uses a custom behavior for all pet objects. The WPet behavior ID can be accessed through `bhvWPet`, or by using `get_id_from_behavior_name('bhvWPet')`.
 
 ***
 
