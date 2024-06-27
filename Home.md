@@ -64,6 +64,7 @@ This section adds the pet to the list in the WiddlePets menu, and sets up variou
 - `scale` can be changed to easily tweak the size of the model in-game.
 - `yOffset` can be changed to render the model a bit higher or lower, good if they're clipping in the ground or hovering by default.
 - `flying` can be set to *true* to have your pet fly, instead of walk.
+
 Once again, rename the ID variable to something more fitting.
 
 ```
