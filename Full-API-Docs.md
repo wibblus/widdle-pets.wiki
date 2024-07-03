@@ -206,7 +206,7 @@ _G.wpets.hook_allow_menu(on_wpets_menu_open)
 
 ## `bhvWPet`
 
-WiddlePets uses a custom behavior for all pet objects. The WPet behavior ID can be accessed through `bhvWPet`, or by using `get_id_from_behavior_name('bhvWPet')`.
+WiddlePets uses a custom behavior for all pet objects. The WPet behavior ID can be accessed through `_G.bhvWPet`, or by using `get_id_from_behavior_name('bhvWPet')`.
 
 ***
 
@@ -214,11 +214,11 @@ WPet objects use a few custom object fields:
 
 ### `oPetIndex` : u32
 
-The pet ID that the WPet object is currently using. Changes to this will only show after the pet teleports.
+The pet ID that the WPet object is currently using. Direct changes to this will only show after the pet teleports.
 
 ### `oPetAlt` : u32
 
-The alt model index that the WPet object is currently using. Value is 0 for default model. Changes to this will only show after the pet teleports.
+The alt model index that the WPet object is currently using. Value is 0 for default model. Direct changes to this will only show after the pet teleports.
 
 ***
 
