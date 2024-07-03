@@ -128,6 +128,8 @@ smlua_anim_util_register_animation( 'YOUR_ANIM_NAME', 0, 4, 0, 0, 48,
 )
 ```
 
+And now, you can plug `'YOUR_ANIM_NAME'` into a `_G.wpets.set_pet_anims()` function call to use this animation on your pet.
+
 
 ***
 
