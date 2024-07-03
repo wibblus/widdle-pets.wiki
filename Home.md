@@ -25,15 +25,6 @@ The template file contains all the default animations used by each base rig type
 
 ![](https://github.com/wibblus/widdle-pets/blob/main/template/images/anims.jpg)
 
-## Additional Features
-WiddlePets has support for blinking animations on pet models. If you'd like to set this up on your custom pet, select your pet's armature and navigate to the 'Anim State Switch' bone in the Outliner. This, again, works similar to setting up eye states on a custom Mario model. Change the 'Material' and 'Specified Material to Override' in the bone settings to your own materials.
-
-![](https://github.com/wibblus/widdle-pets/blob/main/template/images/anim_state_switch.jpg)
-
-If your pet isn't going to use this feature, feel free to delete the 'Anim State Switch' bone altogether.
-
-You can also set any material on your pet to match the color of a 'player part'. The setup for this is the exact same process as setting up recolor parts on a custom character model, so I'd recommend checking out the guide on the [Character Template repo](https://github.com/coop-deluxe/character-template).
-
 ## Exporting your Pet
 If all looks good, it's time to export! But before we do, it'd be a good idea to create the mod folder for your custom pet, if you haven't already. I recommend placing a copy of the [[PET] Template Mod](https://github.com/wibblus/widdle-pets/raw/main/template/%5BPET%5D%20Template%20Mod.zip) in your mods folder to start.
 
@@ -52,10 +43,10 @@ This line loads our pet model. Change the arg to match your Geolayout name, and 
 
 ```
 local ID_WPET = _G.wpets.add_pet({
-	name = "A Pet", credit = "You!",
-	description = "A custom pet.",
-	modelID = E_MODEL_WPET,
-	scale = 1.0, yOffset = 0, flying = false
+    name = "A Pet", credit = "You!",
+    description = "A custom pet.",
+    modelID = E_MODEL_WPET,
+    scale = 1.0, yOffset = 0, flying = false
 })
 ```
 This section adds the pet to the list in the WiddlePets menu, and sets up various properties for the pet.
@@ -74,10 +65,10 @@ This section sets up the default two-legged animations for your pet. Change the 
 
 ```
 _G.wpets.set_pet_sounds(ID_WPET, {
-	spawn = 'pet_sound.ogg',
-	happy = 'pet_sound.ogg',
-	vanish = nil,
-	step = SOUND_OBJ_BOBOMB_WALK
+    spawn = 'pet_sound.ogg',
+    happy = 'pet_sound.ogg',
+    vanish = nil,
+    step = SOUND_OBJ_BOBOMB_WALK
 })
 ```
 This section sets up sound effects for your pet. Each field can either be set to: an audio filename in your mod's `sound` folder (use .ogg), or a [built-in sound ID](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/constants.md#soundsh). Set a field to `nil` to play no sound. Change the specified ID to again match your own.
@@ -88,6 +79,54 @@ hook_event(HOOK_UPDATE, function ()
 end)
 ```
 This section is required ONLY IF you used any samples (audio files) in the previous section. If so, any pets that use audio samples will need to have this function called using their ID.
+
+# Additional Features
+
+## Blinking Animation
+
+WiddlePets has support for blinking animations on pet models. If you'd like to set this up on your custom pet, select your pet's armature and navigate to the 'Anim State Switch' bone in the Outliner. This, again, works similar to setting up eye states on a custom Mario model. Change the 'Material' and 'Specified Material to Override' in the bone settings to your own materials.
+
+![](https://github.com/wibblus/widdle-pets/blob/main/template/images/anim_state_switch.jpg)
+
+If your pet isn't going to use this feature, feel free to delete the 'Anim State Switch' bone altogether.
+
+## Recolor Parts
+
+You can also set any material on your pet to match the color of a 'player part'. The setup for this is the exact same process as setting up recolor parts on a custom character model, so I'd recommend checking out the guide on the [Character Template repo](https://github.com/coop-deluxe/character-template?tab=readme-ov-file#how-to-set-color-lighting-to-material) (done after exporting the Geolayout).
+
+## Custom Pet Animations (WIP)
+
+You can create custom animations in Blender for your chosen pet armature, and set them up for use in-game. I won't go over the details of animating in Blender, but to start, you can select one of the existing animations in the template using the Action Editor, make a copy of it, and begin editing. Some important notes:
+
+- It's recommended to have *only* the first layer of bones visible while animating. The current visible layers can be tweaked in the Armature tab on the right.
+- SM64 animations will only export rotation values, and root translation values. Due to this, all bones should *only* have their Rotation keyframed, other than the `Root` bone, which should only have its Translation keyframed.
+- All the default pet animations are the same lengths: `idle` is 48 frames, `follow` is 24 frames, `petted` is 70 frames, and `dance` is 40 frames. These are not hard restrictions, but can be a good guide when timing animations.
+
+Once an animation is done, export it anywhere you'd like using the SM64 Animation Exporter tab in fast64. The exported file contains the animation data; open it in a code editor.
+
+Now open your [PET] mod file (`main.lua`) add the code below to any new line, where: `startFrame` is the first frame of your animation (typically `0`), `loopStart` is the frame that a loop of the animation begins at (typically `0`), and `loopEnd` is the last frame of your animation.
+
+```
+smlua_anim_util_register_animation( 'YOUR_ANIM_NAME', 0, 4, startFrame, loopStart, loopEnd,
+    {},
+    {}
+)
+```
+
+Now for the last two arguments; your exported animation file contains two lists of hexadecimal numbers. Copy *everything* inside of the curly braces of the first list (labelled `[anim_name]_values`), and paste it inside the *first* set of empty curly braces in the above ^ code. Now do the same for the next exported list (labelled `[anim_name]_indices`), copy it and paste into the *second* set of empty curly braces. The code should look something like this:
+
+```
+smlua_anim_util_register_animation( 'YOUR_ANIM_NAME', 0, 4, 0, 0, 48,
+    {
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    },
+    {
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    }
+)
+```
 
 
 ***
