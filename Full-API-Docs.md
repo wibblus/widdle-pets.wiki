@@ -23,15 +23,13 @@ Adds a pet to the mod's menu. Returns its integer ID.
 | flying* | boolean | Whether the pet should fly or walk to move around. | `flying = true` |
 | scale* | number | The visual scale of the pet model from its base scale. | `scale = 1.0` |
 | yOffset* | integer | A positive or negative unit amount to vertically offset the pet model by. | `yOffset = 0` |
-| animList* | table | Table of pet animations. Can instead use `set_pet_anims()` for named fields. | `animList = {'idle', 'follow', 'petted', 'dance'}` |
-| soundList* | table | Table of pet sounds. Can instead use `set_pet_sounds()` for named fields. | `soundList = {'spawn.ogg', 'happy.ogg', 'vanish.ogg', 'step.ogg'}` |
 | animPointer* | Pointer_ObjectAnimPointer | Legacy field. Sets the built-in object animation to use if no animations are set for this pet. | `animPointer = gObjectAnimations.koopa_seg6_anims_06011364` |
 
 **Example:**
 ```
 local ID_HPG = _G.wpets.add_pet({
     name = "Headphone Goomba", credit = "wibblus, Nintendo",
-    description = "His tunes are the best in the mushroom kingdom.",
+    description = "His tunes are the best in the Mushroom Kingdom.",
     modelID = E_MODEL_HEADPHONE_GOOMBA,
     scale = 0.74, yOffset = 0
 })
@@ -115,22 +113,9 @@ _G.wpets.set_pet_sounds(ID_HPG, {
 })
 ```
 
-## `process_pet_samples(i)`
-
-Required function to properly load and play sample audio files for pets. This function call needs to be copied for each pet that uses any amount of audio samples, and placed inside of a `HOOK_UPDATE` hooked function (see example).
-- `i` : integer
-  - the pet ID to affect
-
-**Example:**
-```
-hook_event(HOOK_UPDATE, function ()
-    _G.wpets.process_pet_samples(ID_HPG)
-end)
-```
-
 ## `get_pet_field(i, field)`
 
-Returns the value of any specified property from an existing pet. Anim and sound lists are returned as a copied table, with numbered indexes.
+Returns the value of any specified property from an existing pet.
 - `i` : integer
   - the pet ID to reference
 - `field` : string
@@ -178,6 +163,28 @@ Despawns the specified player's pet.
 _G.wpets.despawn_pet(m.playerIndex)
 ```
 
+## `get_active_pet_id(playerIndex)`
+
+Returns two integer values: the specified player's pet ID, and alt model index. Returns `nil` if the player does not have an active pet.
+- `playerIndex` : integer
+  - the local index of the player to query.
+
+**Example:**
+```
+local petId, altId = _G.wpets.get_active_pet_id(m.playerIndex)
+```
+
+## `get_obj_pet_id(obj)`
+
+Returns two integer values: the specified WPet object's pet ID, and alt model index. If the given object is *not* a pet object, returns `nil`.
+- `obj` : Object
+  - the object to query. usually obtained from `m.heldObj`, or `wpets.get_pet_obj()`.
+
+**Example:**
+```
+local petId, altId = _G.wpets.get_obj_pet_id(m.heldObj)
+```
+
 ## `get_pet_obj()`
 
 Returns a reference to the local player's pet object. Also see the [bhvWPet] section for info on the custom fields, etc. used by the pet objects.
@@ -202,23 +209,16 @@ end
 _G.wpets.hook_allow_menu(on_wpets_menu_open)
 ```
 
+***
+
+### `process_pet_samples()`
+Deprecated function for v1.2 onward. Calls an empty function to not break older [PET] mods.
+
 # WPet Behavior
 
 ## `bhvWPet`
 
 WiddlePets uses a custom behavior for all pet objects. The WPet behavior ID can be accessed through `_G.bhvWPet`, or by using `get_id_from_behavior_name('bhvWPet')`.
-
-***
-
-WPet objects use a few custom object fields:
-
-### `oPetIndex` : u32
-
-The pet ID that the WPet object is currently using. Direct changes to this will only show after the pet teleports.
-
-### `oPetAlt` : u32
-
-The alt model index that the WPet object is currently using. Value is 0 for default model. Direct changes to this will only show after the pet teleports.
 
 ***
 
