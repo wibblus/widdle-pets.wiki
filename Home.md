@@ -77,7 +77,7 @@ This section sets up sound effects for your pet. Each field can either be set to
 
 ## Blinking Animation
 
-WiddlePets has support for blinking animations on pet models. If you'd like to set this up on your custom pet, select your pet's armature and navigate to the 'Anim State Switch' bone in the Outliner. This, again, works similar to setting up eye states on a custom Mario model. Change the 'Material' and 'Specified Material to Override' in the bone settings to your own materials.
+WiddlePets has support for blinking animations on pet models. If you'd like to set this up on your custom pet, select your pet's armature and navigate to the 'Anim State Switch' bone in the Outliner. This, again, works similar to setting up eye states on a custom Mario model. Change the 'Material' and 'Specified Material to Override' in the bone settings to your own materials. Ensure that the 'Parameter' of the Switch function is set to `2` (unlike the image, will fix soon)
 
 ![](https://github.com/wibblus/widdle-pets/blob/main/template/images/anim_state_switch.jpg)
 
