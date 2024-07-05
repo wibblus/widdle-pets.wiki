@@ -126,4 +126,4 @@ And now, you can plug `'YOUR_ANIM_NAME'` into a `_G.wpets.set_pet_anims()` funct
 
 ***
 
-Several other features are available for mods using the WiddlePets API; full info on everything available can be found in the [Full API Docs](https://github.com/wibblus/widdle-pets/wiki/Full-API-Docs) page.
+Several other features are available for mods using the WiddlePets API; full info on everything available can be found in the [Full API Docs](https://github.com/wibblus/widdle-pets/wiki/Full-API-Docs) page. If you'd like to see more example custom pets outside of the template mod, read through the [`z-builtin_pets.lua`](https://github.com/wibblus/widdle-pets/blob/main/z-builtin_pets.lua) script. It uses custom animations, mixed sound types, alt models, etc.
