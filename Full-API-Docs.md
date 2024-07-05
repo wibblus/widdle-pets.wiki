@@ -6,9 +6,16 @@ This page provides info on all of the functions, etc. exposed by the WiddlePets 
 
 The mod's global table of functions and values to be accessed by other mods. All API function calls need to be preceded by this.
 
-Use `_G.wpets.version` to get the primary version number of the mod as a decimal number (currently `1.2`).
-
 # Functions
+
+## `get_version()`
+
+Returns the the primary version number (first two digits) of the mod as a decimal number (currently `1.2`).
+
+**Example:**
+```
+print("mod version is: " .. _G.wpets.get_version())
+```
 
 ## `add_pet(petInfo)`
 
@@ -176,6 +183,10 @@ Returns two integer values: the specified player's pet ID, and alt model index. 
 **Example:**
 ```
 local petId, altId = _G.wpets.get_active_pet_id(m.playerIndex)
+
+if petId == ID_HPG then
+    -- this user loves gooba
+end
 ```
 
 ## `get_obj_pet_id(obj)`
@@ -187,6 +198,10 @@ Returns two integer values: the specified WPet object's pet ID, and alt model in
 **Example:**
 ```
 local petId, altId = _G.wpets.get_obj_pet_id(m.heldObj)
+
+if petId == ID_HPG then
+    -- holding gooba
+end
 ```
 
 ## `get_pet_obj()`
