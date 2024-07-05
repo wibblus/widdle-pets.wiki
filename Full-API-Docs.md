@@ -6,6 +6,8 @@ This page provides info on all of the functions, etc. exposed by the WiddlePets 
 
 The mod's global table of functions and values to be accessed by other mods. All API function calls need to be preceded by this.
 
+Use `_G.wpets.version` to get the primary version number of the mod as a decimal number (currently `1.2`).
+
 # Functions
 
 ## `add_pet(petInfo)`
