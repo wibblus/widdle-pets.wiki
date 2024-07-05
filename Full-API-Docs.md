@@ -12,21 +12,23 @@ The mod's global table of functions and values to be accessed by other mods. All
 
 Adds a pet to the mod's menu. Returns its integer ID.
 - `petInfo` : table
-  - a table of properties. ( * optional field. )
+  - a table of properties. All fields are optional unless stated otherwise.
 
 | Field | Type | Description | Example |
 | - | :-: | - | - |
-| name | string | The pet's name. | `name = "Bob-Omb Buddy"` |
-| credit | string | The model creator + contributors | `credit = "wibblus"` |
-| description* | string | The short description shown in the menu. | `description = "A cool lil pet."` |
-| modelID | ModelExtendedId / integer | The pet's model ID, from `smlua_model_util_get_id()` | `modelID = E_MODEL_WPET` |
-| flying* | boolean | Whether the pet should fly or walk to move around. | `flying = true` |
-| scale* | number | The visual scale of the pet model from its base scale. | `scale = 1.0` |
-| yOffset* | integer | A positive or negative unit amount to vertically offset the pet model by. | `yOffset = 0` |
-| animPointer* | Pointer_ObjectAnimPointer | Legacy field. Sets the built-in object animation to use if no animations are set for this pet. | `animPointer = gObjectAnimations.koopa_seg6_anims_06011364` |
+| name | string | The pet's name to display in the menu. **Required field**. | `name = "Bob-Omb Buddy"` |
+| credit | string | The model creator + contributors. | `credit = "wibblus"` |
+| description | string | The short description shown in the menu. | `description = "A cool lil pet."` |
+| modelID | ModelExtendedId | The pet's model ID, from `smlua_model_util_get_id()`. **Required field**. | `modelID = E_MODEL_WPET` |
+| flying | boolean | Whether the pet should fly or walk to move around. | `flying = true` |
+| scale | number | The visual scale of the pet model from its base scale. | `scale = 1.0` |
+| yOffset | integer | A positive or negative unit amount to vertically offset the pet model by. | `yOffset = 0` |
+| animPointer | Pointer_ObjectAnimPointer | Legacy field. Sets the built-in object animation to use if no animations are set for this pet. | `animPointer = gObjectAnimations.koopa_seg6_anims_06011364` |
 
 **Example:**
 ```
+local E_MODEL_HEADPHONE_GOOMBA = smlua_model_util_get_id('hp_goomba_geo')
+
 local ID_HPG = _G.wpets.add_pet({
     name = "Headphone Goomba", credit = "wibblus, Nintendo",
     description = "His tunes are the best in the Mushroom Kingdom.",
