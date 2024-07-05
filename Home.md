@@ -71,14 +71,7 @@ _G.wpets.set_pet_sounds(ID_WPET, {
     step = SOUND_OBJ_BOBOMB_WALK
 })
 ```
-This section sets up sound effects for your pet. Each field can either be set to: an audio filename in your mod's `sound` folder (use .ogg), or a [built-in sound ID](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/constants.md#soundsh). Set a field to `nil` to play no sound. Change the specified ID to again match your own.
-
-```
-hook_event(HOOK_UPDATE, function ()
-    _G.wpets.process_pet_samples(ID_WPET)
-end)
-```
-This section is required ONLY IF you used any samples (audio files) in the previous section. If so, any pets that use audio samples will need to have this function called using their ID.
+This section sets up sound effects for your pet. Each field can either be set to: an audio filename in your mod's `sound` folder (use .ogg), or a [vanilla sound ID](https://github.com/coop-deluxe/sm64coopdx/blob/main/docs/lua/constants.md#soundsh). Set a field to `nil` to play no sound. Change the specified ID to again match your own.
 
 # Additional Features
 
