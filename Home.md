@@ -1,7 +1,5 @@
 **Welcome to the WiddlePets API guide!** This mod uses an API system to allow anyone to create their own pets and add them to the game using a separate, add-on mod. This guide will walk through the process of setting up your own custom pet using the API. Ensure that you have Blender (3.6 recommended) and fast64 installed.
 
-*(This guide is still being worked on!)*
-
 ***
 # The WPets Template
 
@@ -77,7 +75,7 @@ This section sets up sound effects for your pet. Each field can either be set to
 
 ## Blinking Animation
 
-WiddlePets has support for blinking animations on pet models. If you'd like to set this up on your custom pet, select your pet's armature and navigate to the 'Anim State Switch' bone in the Outliner. This, again, works similar to setting up eye states on a custom Mario model. Change the 'Material' and 'Specified Material to Override' in the bone settings to your own materials. Ensure that the 'Parameter' of the Switch function is set to `2` (unlike the image, will fix soon)
+WiddlePets has support for blinking animations on pet models. If you'd like to set this up on your custom pet, select your pet's armature and navigate to the 'Anim State Switch' bone in the Outliner. This, again, works similar to setting up eye states on a custom Mario model. Change the 'Material' and 'Specified Material to Override' in the bone settings to your own materials. Ensure that the 'Parameter' of the Switch function is set to `2` (unlike in the image below, oopsie)
 
 ![](https://github.com/wibblus/widdle-pets/blob/main/template/images/anim_state_switch.jpg)
 
